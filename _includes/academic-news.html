@@ -4,9 +4,8 @@
   {% unless years contains year %}{% assign years = years | append: year | append: "," %}{% endunless %}
 {% endfor %}
 {% assign years = years | split: "," | sort | reverse %}
+<h1 id="news">📜 全部新闻</h1>
 <nav class="ap-contents" aria-label="按年份浏览新闻">{% for y in years %}<a href="#year-{{ y }}" target="_self">{{ y }}{% if y == '2019' %}及以前{% endif %}</a>{% endfor %}</nav>
-<span class="anchor" id="news"></span>
-<h1>📜 全部新闻</h1>
 {% for y in years %}
 <h2 class="ap-year" id="year-{{ y }}">{{ y }}{% if y == '2019' %}及以前{% endif %}</h2>
 <ul class="ap-news-list">
