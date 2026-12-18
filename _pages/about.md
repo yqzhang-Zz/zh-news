@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: 所有新闻动态
+title: 全部新闻
 excerpt: ''
 author_profile: true
 redirect_from:
@@ -10,9 +10,6 @@ ap_lang: zh
 ap_section: news
 ---
 
-<span class='anchor' id="news"></span>
-
-# 📜 所有新闻动态
 {% include academic-news.html %}
 <br>
 <br>

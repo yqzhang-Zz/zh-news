@@ -1,5 +1,20 @@
+{% assign years = "" %}
+{% for item in site.data.academic_news.entries %}
+  {% assign year = item.date | slice: 0, 4 | plus: 0 | at_least: 2019 | append: "" %}
+  {% unless years contains year %}{% assign years = years | append: year | append: "," %}{% endunless %}
+{% endfor %}
+{% assign years = years | split: "," | sort | reverse %}
+<nav class="ap-contents" aria-label="按年份浏览新闻">{% for y in years %}<a href="#year-{{ y }}" target="_self">{{ y }}{% if y == '2019' %}及以前{% endif %}</a>{% endfor %}</nav>
+<span class="anchor" id="news"></span>
+<h1>📜 全部新闻</h1>
+{% for y in years %}
+<h2 class="ap-year" id="year-{{ y }}">{{ y }}{% if y == '2019' %}及以前{% endif %}</h2>
 <ul class="ap-news-list">
 {% for item in site.data.academic_news.entries %}
+  {% assign item_year = item.date | slice: 0, 4 | plus: 0 | at_least: 2019 | append: "" %}
+  {% if item_year == y %}
   <li id="{{ item.id }}"><time datetime="{{ item.date }}">{{ item.date | replace: '-', '/' }}</time>: {{ item.text | markdownify }}</li>
+  {% endif %}
 {% endfor %}
 </ul>
+{% endfor %}
