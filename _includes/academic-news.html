@@ -1,18 +1,25 @@
+{% assign archive_end = "2023" %}
+{% assign archive_cutoff = archive_end | plus: 0 %}
 {% assign years = "" %}
 {% for item in site.data.academic_news.entries %}
-  {% assign year = item.date | slice: 0, 4 | plus: 0 | at_least: 2019 | append: "" %}
+  {% assign year = item.date | slice: 0, 4 | plus: 0 | at_least: archive_cutoff | append: "" %}
   {% unless years contains year %}{% assign years = years | append: year | append: "," %}{% endunless %}
 {% endfor %}
 {% assign years = years | split: "," | sort | reverse %}
 <h1 id="news">📜 全部新闻</h1>
-<nav class="ap-contents" aria-label="按年份浏览新闻">{% for y in years %}<a href="#year-{{ y }}" target="_self">{{ y }}{% if y == '2019' %}及以前{% endif %}</a>{% endfor %}</nav>
+<nav class="ap-contents" aria-label="按年份浏览新闻">{% for y in years %}<a href="#year-{{ y }}" target="_self">{{ y }}{% if y == archive_end %}及以前{% endif %}</a>{% endfor %}</nav>
 {% for y in years %}
-<h2 class="ap-year" id="year-{{ y }}">{{ y }}{% if y == '2019' %}及以前{% endif %}</h2>
+<div style="display: flex; align-items: flex-end; margin-top: 35px; margin-bottom: 15px;">
+  <h2 class="ap-year" lang="en" id="year-{{ y }}" style="border: 0; background-color: #4a4a4a; color: #ffffff; padding: 2px 8px; margin: 0; font-size: 1em; font-weight: 600; border-radius: 3px 3px 0 0; line-height: 1.2;">{% if y == archive_end %}News Through {{ y }}{% else %}{{ y }} News{% endif %}</h2>
+  <div style="flex-grow: 1; height: 2px; background-color: #4a4a4a;"></div>
+</div>
 <ul class="ap-news-list">
 {% for item in site.data.academic_news.entries %}
-  {% assign item_year = item.date | slice: 0, 4 | plus: 0 | at_least: 2019 | append: "" %}
+  {% assign original_year = item.date | slice: 0, 4 %}
+  {% assign item_year = original_year | plus: 0 | at_least: archive_cutoff | append: "" %}
   {% if item_year == y %}
-  <li id="{{ item.id }}"><time datetime="{{ item.date }}">{{ item.date | replace: '-', '/' }}</time>: {{ item.text | markdownify }}</li>
+  <li id="{{ item.id }}">{% if y == archive_end and original_year < archive_end and original_year != previous_year and original_year >= '2019' %}<span id="year-{{ original_year }}" aria-hidden="true"></span>{% endif %}<time datetime="{{ item.date }}">{{ item.date | replace: '-', '/' }}</time>: {{ item.text | markdownify }}</li>
+  {% assign previous_year = original_year %}
   {% endif %}
 {% endfor %}
 </ul>
